@@ -1,0 +1,8 @@
+[build]
+target-dir = "/Volumes/safe-vol/workspace/scratch/lfm-voice-rs/target"
+jobs = 8
+
+[env]
+TMPDIR = { value = "/Volumes/safe-vol/workspace/scratch/lfm-voice-rs/tmp", force = true }
+MLX_SYS_BUILD_DIR = { value = "/Volumes/safe-vol/workspace/scratch/lfm-voice-rs/native-build", force = true }
+MLX_RS_METAL_PATH = { value = "/Volumes/safe-vol/workspace/scratch/lfm-voice-rs/native-metal", force = true }

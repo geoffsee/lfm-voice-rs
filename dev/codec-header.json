@@ -1,0 +1,2164 @@
+{
+  "__metadata__": {
+    "format": "pt"
+  },
+  "decoder.istft.window": {
+    "dtype": "F32",
+    "shape": [
+      1280
+    ],
+    "data_offsets": [
+      0,
+      5120
+    ]
+  },
+  "decoder.lfm.embedding_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      5120,
+      6144
+    ]
+  },
+  "decoder.lfm.layers.0.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      6144,
+      13312
+    ]
+  },
+  "decoder.lfm.layers.0.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      13312,
+      1586176
+    ]
+  },
+  "decoder.lfm.layers.0.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      1586176,
+      2110464
+    ]
+  },
+  "decoder.lfm.layers.0.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      2110464,
+      4469760
+    ]
+  },
+  "decoder.lfm.layers.0.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      4469760,
+      6829056
+    ]
+  },
+  "decoder.lfm.layers.0.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      6829056,
+      9188352
+    ]
+  },
+  "decoder.lfm.layers.0.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      9188352,
+      9189376
+    ]
+  },
+  "decoder.lfm.layers.0.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      9189376,
+      9190400
+    ]
+  },
+  "decoder.lfm.layers.0.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      9190400,
+      9191424
+    ]
+  },
+  "decoder.lfm.layers.0.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      9191424,
+      9192448
+    ]
+  },
+  "decoder.lfm.layers.1.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      9192448,
+      9199616
+    ]
+  },
+  "decoder.lfm.layers.1.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      9199616,
+      10772480
+    ]
+  },
+  "decoder.lfm.layers.1.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      10772480,
+      11296768
+    ]
+  },
+  "decoder.lfm.layers.1.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      11296768,
+      13656064
+    ]
+  },
+  "decoder.lfm.layers.1.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      13656064,
+      16015360
+    ]
+  },
+  "decoder.lfm.layers.1.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      16015360,
+      18374656
+    ]
+  },
+  "decoder.lfm.layers.1.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      18374656,
+      18375680
+    ]
+  },
+  "decoder.lfm.layers.1.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      18375680,
+      18376704
+    ]
+  },
+  "decoder.lfm.layers.1.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      18376704,
+      18377728
+    ]
+  },
+  "decoder.lfm.layers.1.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      18377728,
+      18378752
+    ]
+  },
+  "decoder.lfm.layers.2.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      18378752,
+      20738048
+    ]
+  },
+  "decoder.lfm.layers.2.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      20738048,
+      23097344
+    ]
+  },
+  "decoder.lfm.layers.2.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      23097344,
+      25456640
+    ]
+  },
+  "decoder.lfm.layers.2.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      25456640,
+      25457664
+    ]
+  },
+  "decoder.lfm.layers.2.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      25457664,
+      25458688
+    ]
+  },
+  "decoder.lfm.layers.2.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      25458688,
+      25459712
+    ]
+  },
+  "decoder.lfm.layers.2.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      25459712,
+      25460736
+    ]
+  },
+  "decoder.lfm.layers.2.self_attn.gate_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      8,
+      512
+    ],
+    "data_offsets": [
+      25460736,
+      25468928
+    ]
+  },
+  "decoder.lfm.layers.2.self_attn.k_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      25468928,
+      25469056
+    ]
+  },
+  "decoder.lfm.layers.2.self_attn.k_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      25469056,
+      25600128
+    ]
+  },
+  "decoder.lfm.layers.2.self_attn.o_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      25600128,
+      26124416
+    ]
+  },
+  "decoder.lfm.layers.2.self_attn.q_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      26124416,
+      26124544
+    ]
+  },
+  "decoder.lfm.layers.2.self_attn.q_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      26124544,
+      26648832
+    ]
+  },
+  "decoder.lfm.layers.2.self_attn.v_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      26648832,
+      26779904
+    ]
+  },
+  "decoder.lfm.layers.3.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      26779904,
+      26787072
+    ]
+  },
+  "decoder.lfm.layers.3.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      26787072,
+      28359936
+    ]
+  },
+  "decoder.lfm.layers.3.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      28359936,
+      28884224
+    ]
+  },
+  "decoder.lfm.layers.3.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      28884224,
+      31243520
+    ]
+  },
+  "decoder.lfm.layers.3.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      31243520,
+      33602816
+    ]
+  },
+  "decoder.lfm.layers.3.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      33602816,
+      35962112
+    ]
+  },
+  "decoder.lfm.layers.3.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      35962112,
+      35963136
+    ]
+  },
+  "decoder.lfm.layers.3.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      35963136,
+      35964160
+    ]
+  },
+  "decoder.lfm.layers.3.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      35964160,
+      35965184
+    ]
+  },
+  "decoder.lfm.layers.3.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      35965184,
+      35966208
+    ]
+  },
+  "decoder.lfm.layers.4.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      35966208,
+      38325504
+    ]
+  },
+  "decoder.lfm.layers.4.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      38325504,
+      40684800
+    ]
+  },
+  "decoder.lfm.layers.4.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      40684800,
+      43044096
+    ]
+  },
+  "decoder.lfm.layers.4.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      43044096,
+      43045120
+    ]
+  },
+  "decoder.lfm.layers.4.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      43045120,
+      43046144
+    ]
+  },
+  "decoder.lfm.layers.4.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      43046144,
+      43047168
+    ]
+  },
+  "decoder.lfm.layers.4.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      43047168,
+      43048192
+    ]
+  },
+  "decoder.lfm.layers.4.self_attn.gate_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      8,
+      512
+    ],
+    "data_offsets": [
+      43048192,
+      43056384
+    ]
+  },
+  "decoder.lfm.layers.4.self_attn.k_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      43056384,
+      43056512
+    ]
+  },
+  "decoder.lfm.layers.4.self_attn.k_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      43056512,
+      43187584
+    ]
+  },
+  "decoder.lfm.layers.4.self_attn.o_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      43187584,
+      43711872
+    ]
+  },
+  "decoder.lfm.layers.4.self_attn.q_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      43711872,
+      43712000
+    ]
+  },
+  "decoder.lfm.layers.4.self_attn.q_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      43712000,
+      44236288
+    ]
+  },
+  "decoder.lfm.layers.4.self_attn.v_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      44236288,
+      44367360
+    ]
+  },
+  "decoder.lfm.layers.5.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      44367360,
+      44374528
+    ]
+  },
+  "decoder.lfm.layers.5.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      44374528,
+      45947392
+    ]
+  },
+  "decoder.lfm.layers.5.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      45947392,
+      46471680
+    ]
+  },
+  "decoder.lfm.layers.5.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      46471680,
+      48830976
+    ]
+  },
+  "decoder.lfm.layers.5.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      48830976,
+      51190272
+    ]
+  },
+  "decoder.lfm.layers.5.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      51190272,
+      53549568
+    ]
+  },
+  "decoder.lfm.layers.5.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      53549568,
+      53550592
+    ]
+  },
+  "decoder.lfm.layers.5.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      53550592,
+      53551616
+    ]
+  },
+  "decoder.lfm.layers.5.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      53551616,
+      53552640
+    ]
+  },
+  "decoder.lfm.layers.5.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      53552640,
+      53553664
+    ]
+  },
+  "decoder.lfm.layers.6.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      53553664,
+      55912960
+    ]
+  },
+  "decoder.lfm.layers.6.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      55912960,
+      58272256
+    ]
+  },
+  "decoder.lfm.layers.6.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      58272256,
+      60631552
+    ]
+  },
+  "decoder.lfm.layers.6.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      60631552,
+      60632576
+    ]
+  },
+  "decoder.lfm.layers.6.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      60632576,
+      60633600
+    ]
+  },
+  "decoder.lfm.layers.6.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      60633600,
+      60634624
+    ]
+  },
+  "decoder.lfm.layers.6.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      60634624,
+      60635648
+    ]
+  },
+  "decoder.lfm.layers.6.self_attn.gate_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      8,
+      512
+    ],
+    "data_offsets": [
+      60635648,
+      60643840
+    ]
+  },
+  "decoder.lfm.layers.6.self_attn.k_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      60643840,
+      60643968
+    ]
+  },
+  "decoder.lfm.layers.6.self_attn.k_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      60643968,
+      60775040
+    ]
+  },
+  "decoder.lfm.layers.6.self_attn.o_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      60775040,
+      61299328
+    ]
+  },
+  "decoder.lfm.layers.6.self_attn.q_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      61299328,
+      61299456
+    ]
+  },
+  "decoder.lfm.layers.6.self_attn.q_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      61299456,
+      61823744
+    ]
+  },
+  "decoder.lfm.layers.6.self_attn.v_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      61823744,
+      61954816
+    ]
+  },
+  "decoder.lfm.layers.7.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      61954816,
+      61961984
+    ]
+  },
+  "decoder.lfm.layers.7.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      61961984,
+      63534848
+    ]
+  },
+  "decoder.lfm.layers.7.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      63534848,
+      64059136
+    ]
+  },
+  "decoder.lfm.layers.7.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      64059136,
+      66418432
+    ]
+  },
+  "decoder.lfm.layers.7.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      66418432,
+      68777728
+    ]
+  },
+  "decoder.lfm.layers.7.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      68777728,
+      71137024
+    ]
+  },
+  "decoder.lfm.layers.7.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      71137024,
+      71138048
+    ]
+  },
+  "decoder.lfm.layers.7.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      71138048,
+      71139072
+    ]
+  },
+  "decoder.lfm.layers.7.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      71139072,
+      71140096
+    ]
+  },
+  "decoder.lfm.layers.7.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      71140096,
+      71141120
+    ]
+  },
+  "decoder.lin.bias": {
+    "dtype": "BF16",
+    "shape": [
+      1282
+    ],
+    "data_offsets": [
+      71141120,
+      71143684
+    ]
+  },
+  "decoder.lin.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1282,
+      512
+    ],
+    "data_offsets": [
+      71143684,
+      72456452
+    ]
+  },
+  "encoder.lfm.embedding_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      72456452,
+      72457476
+    ]
+  },
+  "encoder.lfm.layers.0.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      72457476,
+      72464644
+    ]
+  },
+  "encoder.lfm.layers.0.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      72464644,
+      74037508
+    ]
+  },
+  "encoder.lfm.layers.0.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      74037508,
+      74561796
+    ]
+  },
+  "encoder.lfm.layers.0.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      74561796,
+      76921092
+    ]
+  },
+  "encoder.lfm.layers.0.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      76921092,
+      79280388
+    ]
+  },
+  "encoder.lfm.layers.0.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      79280388,
+      81639684
+    ]
+  },
+  "encoder.lfm.layers.0.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      81639684,
+      81640708
+    ]
+  },
+  "encoder.lfm.layers.0.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      81640708,
+      81641732
+    ]
+  },
+  "encoder.lfm.layers.0.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      81641732,
+      81642756
+    ]
+  },
+  "encoder.lfm.layers.0.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      81642756,
+      81643780
+    ]
+  },
+  "encoder.lfm.layers.1.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      81643780,
+      81650948
+    ]
+  },
+  "encoder.lfm.layers.1.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      81650948,
+      83223812
+    ]
+  },
+  "encoder.lfm.layers.1.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      83223812,
+      83748100
+    ]
+  },
+  "encoder.lfm.layers.1.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      83748100,
+      86107396
+    ]
+  },
+  "encoder.lfm.layers.1.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      86107396,
+      88466692
+    ]
+  },
+  "encoder.lfm.layers.1.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      88466692,
+      90825988
+    ]
+  },
+  "encoder.lfm.layers.1.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      90825988,
+      90827012
+    ]
+  },
+  "encoder.lfm.layers.1.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      90827012,
+      90828036
+    ]
+  },
+  "encoder.lfm.layers.1.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      90828036,
+      90829060
+    ]
+  },
+  "encoder.lfm.layers.1.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      90829060,
+      90830084
+    ]
+  },
+  "encoder.lfm.layers.2.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      90830084,
+      93189380
+    ]
+  },
+  "encoder.lfm.layers.2.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      93189380,
+      95548676
+    ]
+  },
+  "encoder.lfm.layers.2.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      95548676,
+      97907972
+    ]
+  },
+  "encoder.lfm.layers.2.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      97907972,
+      97908996
+    ]
+  },
+  "encoder.lfm.layers.2.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      97908996,
+      97910020
+    ]
+  },
+  "encoder.lfm.layers.2.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      97910020,
+      97911044
+    ]
+  },
+  "encoder.lfm.layers.2.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      97911044,
+      97912068
+    ]
+  },
+  "encoder.lfm.layers.2.self_attn.gate_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      8,
+      512
+    ],
+    "data_offsets": [
+      97912068,
+      97920260
+    ]
+  },
+  "encoder.lfm.layers.2.self_attn.k_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      97920260,
+      97920388
+    ]
+  },
+  "encoder.lfm.layers.2.self_attn.k_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      97920388,
+      98051460
+    ]
+  },
+  "encoder.lfm.layers.2.self_attn.o_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      98051460,
+      98575748
+    ]
+  },
+  "encoder.lfm.layers.2.self_attn.q_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      98575748,
+      98575876
+    ]
+  },
+  "encoder.lfm.layers.2.self_attn.q_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      98575876,
+      99100164
+    ]
+  },
+  "encoder.lfm.layers.2.self_attn.v_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      99100164,
+      99231236
+    ]
+  },
+  "encoder.lfm.layers.3.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      99231236,
+      99238404
+    ]
+  },
+  "encoder.lfm.layers.3.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      99238404,
+      100811268
+    ]
+  },
+  "encoder.lfm.layers.3.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      100811268,
+      101335556
+    ]
+  },
+  "encoder.lfm.layers.3.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      101335556,
+      103694852
+    ]
+  },
+  "encoder.lfm.layers.3.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      103694852,
+      106054148
+    ]
+  },
+  "encoder.lfm.layers.3.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      106054148,
+      108413444
+    ]
+  },
+  "encoder.lfm.layers.3.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      108413444,
+      108414468
+    ]
+  },
+  "encoder.lfm.layers.3.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      108414468,
+      108415492
+    ]
+  },
+  "encoder.lfm.layers.3.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      108415492,
+      108416516
+    ]
+  },
+  "encoder.lfm.layers.3.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      108416516,
+      108417540
+    ]
+  },
+  "encoder.lfm.layers.4.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      108417540,
+      110776836
+    ]
+  },
+  "encoder.lfm.layers.4.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      110776836,
+      113136132
+    ]
+  },
+  "encoder.lfm.layers.4.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      113136132,
+      115495428
+    ]
+  },
+  "encoder.lfm.layers.4.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      115495428,
+      115496452
+    ]
+  },
+  "encoder.lfm.layers.4.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      115496452,
+      115497476
+    ]
+  },
+  "encoder.lfm.layers.4.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      115497476,
+      115498500
+    ]
+  },
+  "encoder.lfm.layers.4.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      115498500,
+      115499524
+    ]
+  },
+  "encoder.lfm.layers.4.self_attn.gate_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      8,
+      512
+    ],
+    "data_offsets": [
+      115499524,
+      115507716
+    ]
+  },
+  "encoder.lfm.layers.4.self_attn.k_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      115507716,
+      115507844
+    ]
+  },
+  "encoder.lfm.layers.4.self_attn.k_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      115507844,
+      115638916
+    ]
+  },
+  "encoder.lfm.layers.4.self_attn.o_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      115638916,
+      116163204
+    ]
+  },
+  "encoder.lfm.layers.4.self_attn.q_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      116163204,
+      116163332
+    ]
+  },
+  "encoder.lfm.layers.4.self_attn.q_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      116163332,
+      116687620
+    ]
+  },
+  "encoder.lfm.layers.4.self_attn.v_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      116687620,
+      116818692
+    ]
+  },
+  "encoder.lfm.layers.5.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      116818692,
+      116825860
+    ]
+  },
+  "encoder.lfm.layers.5.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      116825860,
+      118398724
+    ]
+  },
+  "encoder.lfm.layers.5.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      118398724,
+      118923012
+    ]
+  },
+  "encoder.lfm.layers.5.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      118923012,
+      121282308
+    ]
+  },
+  "encoder.lfm.layers.5.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      121282308,
+      123641604
+    ]
+  },
+  "encoder.lfm.layers.5.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      123641604,
+      126000900
+    ]
+  },
+  "encoder.lfm.layers.5.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      126000900,
+      126001924
+    ]
+  },
+  "encoder.lfm.layers.5.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      126001924,
+      126002948
+    ]
+  },
+  "encoder.lfm.layers.5.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      126002948,
+      126003972
+    ]
+  },
+  "encoder.lfm.layers.5.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      126003972,
+      126004996
+    ]
+  },
+  "encoder.lfm.layers.6.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      126004996,
+      128364292
+    ]
+  },
+  "encoder.lfm.layers.6.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      128364292,
+      130723588
+    ]
+  },
+  "encoder.lfm.layers.6.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      130723588,
+      133082884
+    ]
+  },
+  "encoder.lfm.layers.6.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      133082884,
+      133083908
+    ]
+  },
+  "encoder.lfm.layers.6.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      133083908,
+      133084932
+    ]
+  },
+  "encoder.lfm.layers.6.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      133084932,
+      133085956
+    ]
+  },
+  "encoder.lfm.layers.6.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      133085956,
+      133086980
+    ]
+  },
+  "encoder.lfm.layers.6.self_attn.gate_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      8,
+      512
+    ],
+    "data_offsets": [
+      133086980,
+      133095172
+    ]
+  },
+  "encoder.lfm.layers.6.self_attn.k_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      133095172,
+      133095300
+    ]
+  },
+  "encoder.lfm.layers.6.self_attn.k_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      133095300,
+      133226372
+    ]
+  },
+  "encoder.lfm.layers.6.self_attn.o_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      133226372,
+      133750660
+    ]
+  },
+  "encoder.lfm.layers.6.self_attn.q_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      64
+    ],
+    "data_offsets": [
+      133750660,
+      133750788
+    ]
+  },
+  "encoder.lfm.layers.6.self_attn.q_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      133750788,
+      134275076
+    ]
+  },
+  "encoder.lfm.layers.6.self_attn.v_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      128,
+      512
+    ],
+    "data_offsets": [
+      134275076,
+      134406148
+    ]
+  },
+  "encoder.lfm.layers.7.conv.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      1,
+      7
+    ],
+    "data_offsets": [
+      134406148,
+      134413316
+    ]
+  },
+  "encoder.lfm.layers.7.conv.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      1536,
+      512
+    ],
+    "data_offsets": [
+      134413316,
+      135986180
+    ]
+  },
+  "encoder.lfm.layers.7.conv.out_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      512
+    ],
+    "data_offsets": [
+      135986180,
+      136510468
+    ]
+  },
+  "encoder.lfm.layers.7.feed_forward.w1.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      136510468,
+      138869764
+    ]
+  },
+  "encoder.lfm.layers.7.feed_forward.w2.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      2304
+    ],
+    "data_offsets": [
+      138869764,
+      141229060
+    ]
+  },
+  "encoder.lfm.layers.7.feed_forward.w3.weight": {
+    "dtype": "BF16",
+    "shape": [
+      2304,
+      512
+    ],
+    "data_offsets": [
+      141229060,
+      143588356
+    ]
+  },
+  "encoder.lfm.layers.7.ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      143588356,
+      143589380
+    ]
+  },
+  "encoder.lfm.layers.7.operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      143589380,
+      143590404
+    ]
+  },
+  "encoder.lfm.layers.7.post_ffn_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      143590404,
+      143591428
+    ]
+  },
+  "encoder.lfm.layers.7.post_operator_norm.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      143591428,
+      143592452
+    ]
+  },
+  "from_quantizer.bias": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      143592452,
+      143593476
+    ]
+  },
+  "from_quantizer.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      256
+    ],
+    "data_offsets": [
+      143593476,
+      143855620
+    ]
+  },
+  "frontend.conv.bias": {
+    "dtype": "BF16",
+    "shape": [
+      256
+    ],
+    "data_offsets": [
+      143855620,
+      143856132
+    ]
+  },
+  "frontend.conv.weight": {
+    "dtype": "BF16",
+    "shape": [
+      256,
+      256,
+      3
+    ],
+    "data_offsets": [
+      143856132,
+      144249348
+    ]
+  },
+  "frontend.in_proj.bias": {
+    "dtype": "BF16",
+    "shape": [
+      256
+    ],
+    "data_offsets": [
+      144249348,
+      144249860
+    ]
+  },
+  "frontend.in_proj.weight": {
+    "dtype": "BF16",
+    "shape": [
+      256,
+      1923,
+      1
+    ],
+    "data_offsets": [
+      144249860,
+      145234436
+    ]
+  },
+  "frontend.out.bias": {
+    "dtype": "BF16",
+    "shape": [
+      512
+    ],
+    "data_offsets": [
+      145234436,
+      145235460
+    ]
+  },
+  "frontend.out.weight": {
+    "dtype": "BF16",
+    "shape": [
+      512,
+      256,
+      6
+    ],
+    "data_offsets": [
+      145235460,
+      146808324
+    ]
+  },
+  "quantizer.project_in.bias": {
+    "dtype": "BF16",
+    "shape": [
+      48
+    ],
+    "data_offsets": [
+      146808324,
+      146808420
+    ]
+  },
+  "quantizer.project_in.weight": {
+    "dtype": "BF16",
+    "shape": [
+      48,
+      256
+    ],
+    "data_offsets": [
+      146808420,
+      146832996
+    ]
+  },
+  "quantizer.project_out.bias": {
+    "dtype": "BF16",
+    "shape": [
+      256
+    ],
+    "data_offsets": [
+      146832996,
+      146833508
+    ]
+  },
+  "quantizer.project_out.weight": {
+    "dtype": "BF16",
+    "shape": [
+      256,
+      48
+    ],
+    "data_offsets": [
+      146833508,
+      146858084
+    ]
+  },
+  "to_quantizer.bias": {
+    "dtype": "BF16",
+    "shape": [
+      256
+    ],
+    "data_offsets": [
+      146858084,
+      146858596
+    ]
+  },
+  "to_quantizer.weight": {
+    "dtype": "BF16",
+    "shape": [
+      256,
+      512
+    ],
+    "data_offsets": [
+      146858596,
+      147120740
+    ]
+  }
+}

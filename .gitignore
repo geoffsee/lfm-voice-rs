@@ -1,0 +1,8 @@
+/target/
+/native-build/
+/native-metal/
+/tmp/
+/dev/mlx-rs/
+/dev/cargo-home/
+/dev/fixtures/
+*.wav
