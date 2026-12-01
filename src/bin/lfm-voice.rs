@@ -4,7 +4,8 @@
 //! `--play` (requires the `playback` feature). Ctrl-C cancels the request.
 use clap::Parser;
 use lfm_voice::{
-    Cancellation, Error, LANGUAGES, Options, Request, SAMPLE_RATE, SpeechEvent, Synthesizer, Voice,
+    Backend, Cancellation, Error, LANGUAGES, Options, Request, SAMPLE_RATE, SpeechEvent,
+    Synthesizer, Voice,
 };
 use std::{
     io::Read,
@@ -16,7 +17,7 @@ use std::{
 #[derive(Parser, Debug)]
 #[command(
     version,
-    about = "Offline native LFM3 speech synthesis (Apple Silicon, MLX)"
+    about = "Offline native LFM3 speech synthesis (Candle: Metal, CUDA, CPU)"
 )]
 struct Args {
     /// Text to speak. Reads standard input when neither --text nor --file is given.
@@ -38,6 +39,9 @@ struct Args {
     /// Local model snapshot. Defaults to the pinned Hugging Face cache revision.
     #[arg(long)]
     model_dir: Option<PathBuf>,
+    /// Compute backend (auto selects the compiled accelerator).
+    #[arg(long, value_enum, default_value_t = Backend::Auto)]
+    device: Backend,
     /// Write 32-bit float mono WAV to this path.
     #[arg(long)]
     output: Option<PathBuf>,
@@ -106,6 +110,7 @@ fn run(args: Args) -> Result<(), Error> {
 
     let mut options = Options {
         chunk_capacity: args.chunk_capacity,
+        backend: args.device,
         ..Options::default()
     };
     if let Some(dir) = &args.model_dir {

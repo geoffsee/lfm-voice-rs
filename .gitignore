@@ -6,3 +6,6 @@
 /dev/cargo-home/
 /dev/fixtures/
 *.wav
+/dev/.venv/
+/dev/uv-cache/
+/dev/whisper-cache/

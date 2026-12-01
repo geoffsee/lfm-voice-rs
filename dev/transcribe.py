@@ -1,32 +1,29 @@
-"""Development only: transcribe native WAVs with the upstream LFM3 ASR task."""
+"""Development only: independent ASR check of native WAVs with OpenAI Whisper.
+
+Whisper is a different model family from LFM3, so it is an independent listener.
+Weights are cached under $WHISPER_CACHE (default dev/whisper-cache), never in $HOME.
+Usage: dev/.venv/bin/python dev/transcribe.py [--model small.en] a.wav b.wav ...
+"""
+import argparse
 import os
-os.environ["HF_HUB_OFFLINE"] = "1"
-import struct, sys
 from pathlib import Path
+
 import numpy as np
-from mlx_audio.sts import load
+import soundfile as sf
+import whisper
 
-MODEL = Path.home() / ".cache/huggingface/hub/models--LiquidAI--LFM3-Audio-2B-MLX-8bit/snapshots/000ea4f93adbfdabd4b24295b5e838f6a1f0ffa8"
-
-def read_f32_wav(path):
-    data = Path(path).read_bytes()
-    pos, rate, samples = 12, None, None
-    while pos < len(data):
-        tag, size = data[pos:pos + 4], struct.unpack("<I", data[pos + 4:pos + 8])[0]
-        body = data[pos + 8:pos + 8 + size]
-        if tag == b"fmt ":
-            fmt, channels, rate = struct.unpack("<HHI", body[:8])
-            # hound writes WAVE_FORMAT_EXTENSIBLE; its subformat GUID starts with 3 (IEEE float).
-            if fmt == 0xFFFE:
-                fmt = struct.unpack("<H", body[24:26])[0]
-            assert fmt == 3 and channels == 1, (fmt, channels)
-        elif tag == b"data":
-            samples = np.frombuffer(body, dtype="<f4")
-        pos += 8 + size + (size & 1)
-    return samples, rate
-
-model = load(str(MODEL))
-for path in sys.argv[1:]:
-    audio, rate = read_f32_wav(path)
-    result = model.generate(audio, task="asr", language="English", sample_rate=rate, max_new_tokens=512)
-    print(f"{Path(path).name}: {len(audio) / rate:.2f}s: {result.text!r}", flush=True)
+HERE = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser()
+parser.add_argument("--model", default="small.en")
+parser.add_argument("wavs", nargs="+")
+args = parser.parse_args()
+cache = os.environ.get("WHISPER_CACHE", str(HERE / "whisper-cache"))
+model = whisper.load_model(args.model, device="cpu", download_root=cache)
+for path in args.wavs:
+    audio, rate = sf.read(path, dtype="float32")
+    assert audio.ndim == 1, path
+    # Whisper expects 16 kHz; resample the 24 kHz PCM with linear interpolation.
+    n = int(round(len(audio) * 16000 / rate))
+    audio16 = np.interp(np.arange(n) * rate / 16000, np.arange(len(audio)), audio).astype(np.float32)
+    result = model.transcribe(audio16, language="en", fp16=False, temperature=0.0)
+    print(f"{Path(path).name}: {len(audio) / rate:.2f}s: {result['text'].strip()!r}", flush=True)

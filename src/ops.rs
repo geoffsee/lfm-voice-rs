@@ -1,79 +1,133 @@
 // Copyright 2026 The HuggingFace Team. SPDX-License-Identifier: Apache-2.0
-// LFM3 rounding/RoPE translated from mlx-audio; see docs/provenance.md.
+// RMSNorm and RoPE rounding translated from modeling_lfm3.py and
+// modeling_lfm3_audio.py of LiquidAI/LFM3-Audio-2B; see docs/provenance.md.
 use crate::error::{Error, Result};
-use mlx_rs::{Array, Dtype, ops};
+use candle_core::{D, DType, Device, Tensor};
 
-pub fn slice(x: &Array, axis: usize, start: i32, end: i32) -> Result<Array> {
-    let indices: Vec<i32> = (start..end).collect();
-    Ok(x.take_axis(
-        Array::from_slice(&indices, &[indices.len() as i32]),
-        axis as i32,
-    )?)
+/// Compute device requested by the caller.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, clap::ValueEnum)]
+pub enum Backend {
+    /// The accelerator compiled in (`cuda`, then `metal`), else the CPU.
+    #[default]
+    Auto,
+    /// Force the CPU (FP32 compute).
+    Cpu,
+    Metal,
+    Cuda,
 }
-/// RMS normalization. `scale_before_round` selects the depth heads' rule
-/// (FP32 weight inside the fused kernel, one rounding); otherwise the backbone
-/// rule (round the normalized input, then multiply the weight).
-pub fn norm(x: &Array, weight: &Array, eps: f32, scale_before_round: bool) -> Result<Array> {
-    if scale_before_round {
-        let w = weight.as_dtype(Dtype::Float32)?;
-        return Ok(
-            mlx_rs::fast::rms_norm(x.as_dtype(Dtype::Float32)?, Some(&w), eps)?
-                .as_dtype(x.dtype())?,
-        );
+
+/// Opens the device and picks the neural compute dtype: BF16 on Metal and CUDA,
+/// FP32 on the CPU (Candle's CPU BF16 matmul is far slower than FP32).
+pub fn open(backend: Backend) -> Result<(Device, DType)> {
+    let device = match backend {
+        Backend::Cpu => Device::Cpu,
+        Backend::Metal => metal()?,
+        Backend::Cuda => cuda()?,
+        Backend::Auto if cfg!(feature = "cuda") => cuda()?,
+        Backend::Auto if cfg!(feature = "metal") => metal()?,
+        Backend::Auto => Device::Cpu,
+    };
+    let dtype = if device.is_cpu() {
+        DType::F32
+    } else {
+        DType::BF16
+    };
+    Ok((device, dtype))
+}
+fn metal() -> Result<Device> {
+    if !cfg!(feature = "metal") {
+        return Err(Error::Device("built without the `metal` feature".into()));
     }
-    let y = mlx_rs::fast::rms_norm(x.as_dtype(Dtype::Float32)?, None, eps)?;
-    Ok(y.as_dtype(x.dtype())?.multiply(weight)?)
+    Device::new_metal(0).map_err(|e| Error::Device(format!("Metal: {e}")))
 }
-/// Standard `nn.RMSNorm`: fused kernel in the input dtype.
-pub fn fused_norm(x: &Array, weight: &Array, eps: f32) -> Result<Array> {
-    Ok(mlx_rs::fast::rms_norm(x, Some(weight), eps)?)
+fn cuda() -> Result<Device> {
+    if !cfg!(feature = "cuda") {
+        return Err(Error::Device("built without the `cuda` feature".into()));
+    }
+    Device::new_cuda(0).map_err(|e| Error::Device(format!("CUDA: {e}")))
 }
-pub fn rope(x: &Array, offset: i32, theta: f32, factor: f32) -> Result<Array> {
-    let d = x.shape()[3];
-    let half = d / 2;
-    let rotated = (factor * d as f32) as i32 / 2;
-    // Frequencies use the device power kernel; host powf differs by ULPs.
-    let exponents: Vec<f32> = (0..half).map(|i| -2.0 * i as f32 / d as f32).collect();
-    let keep: Vec<bool> = (0..half).map(|i| i < rotated).collect();
-    let inv = ops::select(
-        Array::from_slice(&keep, &[half]),
-        Array::from_f32(theta).power(Array::from_slice(&exponents, &[half]))?,
-        Array::from_f32(0.0),
-    )?;
-    let positions: Vec<f32> = (offset..offset + x.shape()[2]).map(|p| p as f32).collect();
-    let angles = Array::from_slice(&positions, &[x.shape()[2], 1]).multiply(inv)?;
-    let angles = ops::concatenate(&[&angles, &angles], -1)?;
-    let tail = slice(x, 3, half, d)?.negative()?;
-    let rot = ops::concatenate(&[tail, slice(x, 3, 0, half)?], -1)?.as_dtype(Dtype::Float32)?;
-    Ok(x.as_dtype(Dtype::Float32)?
-        .multiply(angles.cos()?)?
-        .add(rot.multiply(angles.sin()?)?)?
-        .as_dtype(x.dtype())?)
+pub fn device_name(device: &Device) -> &'static str {
+    match device {
+        Device::Cpu => "cpu",
+        Device::Metal(_) => "metal",
+        Device::Cuda(_) => "cuda",
+    }
 }
-pub fn permutation(key: &Array) -> Result<Array> {
-    // SAFETY: Handles are valid and borrowed for this call. Result starts as a
-    // fresh owned handle. On failure it is freed; on success ownership transfers.
-    unsafe {
-        let mut out = mlx_sys::mlx_array_new();
-        let stream = mlx_rs::Stream::thread_local_or_default();
-        let status = mlx_sys::mlx_random_permutation_arange(
-            &mut out,
-            12,
-            key.as_ptr(),
-            stream.as_ref().as_ptr(),
-        );
-        if status != 0 {
-            mlx_sys::mlx_array_free(out);
-            return Err(Error::Ffi("permutation"));
+
+fn normalize(x: &Tensor, eps: f64) -> Result<Tensor> {
+    let x = x.to_dtype(DType::F32)?;
+    let variance = x.sqr()?.mean_keepdim(D::Minus1)?;
+    Ok(x.broadcast_div(&(variance + eps)?.sqrt()?)?)
+}
+/// `Lfm3RMSNorm`: normalize in FP32, round to the input dtype, then multiply
+/// by the weight in that dtype.
+pub fn norm(x: &Tensor, weight: &Tensor, eps: f64) -> Result<Tensor> {
+    Ok(normalize(x, eps)?
+        .to_dtype(x.dtype())?
+        .broadcast_mul(weight)?)
+}
+/// `Lfm3AudioRMSNorm` (depth output heads): scale by the FP32 weight and round once.
+pub fn head_norm(x: &Tensor, weight_f32: &Tensor, eps: f64) -> Result<Tensor> {
+    Ok(normalize(x, eps)?
+        .broadcast_mul(weight_f32)?
+        .to_dtype(x.dtype())?)
+}
+/// Inverse frequencies with LFM3's zero-tail partial rotation: the first
+/// `factor * dim / 2` frequencies keep the full-head progression, the rest are zero.
+pub fn inv_freq(dim: usize, theta: f32, factor: f32) -> Vec<f32> {
+    let angles = (factor * dim as f32) as usize / 2;
+    (0..dim / 2)
+        .map(|i| {
+            if i < angles {
+                1.0 / theta.powf((2 * i) as f32 / dim as f32)
+            } else {
+                0.0
+            }
+        })
+        .collect()
+}
+/// Rotary tables for `positions`, shape `[n, dim]` in FP32. `round` reproduces
+/// the reference casting cos/sin to the activation dtype before applying them in FP32.
+pub fn rope_tables(
+    freqs: &[f32],
+    start: usize,
+    n: usize,
+    round: Option<DType>,
+    device: &Device,
+) -> Result<(Tensor, Tensor)> {
+    let half = freqs.len();
+    let mut cos = Vec::with_capacity(n * half * 2);
+    let mut sin = Vec::with_capacity(n * half * 2);
+    for p in start..start + n {
+        for _ in 0..2 {
+            for &f in freqs {
+                let a = p as f32 * f;
+                cos.push(a.cos());
+                sin.push(a.sin());
+            }
         }
-        Ok(Array::from_ptr(out))
     }
+    let mut cos = Tensor::from_vec(cos, (n, 2 * half), device)?;
+    let mut sin = Tensor::from_vec(sin, (n, 2 * half), device)?;
+    if let Some(dtype) = round {
+        cos = cos.to_dtype(dtype)?.to_dtype(DType::F32)?;
+        sin = sin.to_dtype(dtype)?.to_dtype(DType::F32)?;
+    }
+    Ok((cos, sin))
 }
-pub fn synchronize() -> Result<()> {
-    let stream = mlx_rs::Stream::thread_local_or_default();
-    // SAFETY: Stream owns a live native handle; call waits for submitted work.
-    if unsafe { mlx_sys::mlx_synchronize(stream.as_ref().as_ptr()) } != 0 {
-        return Err(Error::Ffi("synchronize"));
-    }
-    Ok(())
+/// Applies RoPE to `[1, heads, n, dim]` in FP32 and rounds to the input dtype.
+pub fn rope(x: &Tensor, cos: &Tensor, sin: &Tensor) -> Result<Tensor> {
+    let d = x.dim(D::Minus1)?;
+    let xf = x.to_dtype(DType::F32)?;
+    let rotated = Tensor::cat(
+        &[
+            &xf.narrow(D::Minus1, d / 2, d / 2)?.neg()?,
+            &xf.narrow(D::Minus1, 0, d / 2)?,
+        ],
+        D::Minus1,
+    )?;
+    Ok(xf
+        .broadcast_mul(cos)?
+        .add(&rotated.broadcast_mul(sin)?)?
+        .to_dtype(x.dtype())?)
 }

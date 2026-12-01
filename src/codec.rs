@@ -2,11 +2,11 @@
 // Decode-only LiquidCodec translation; see docs/provenance.md.
 use crate::{
     error::{Error, Result},
-    ops::slice,
     trunk::{Config, Trunk},
-    weights::Weights,
+    weights::{Admission, Weights},
 };
-use mlx_rs::{Array, Dtype, complex64, ops};
+use candle_core::{DType, Device, Tensor};
+use rustfft::{FftPlanner, num_complex::Complex32};
 use std::{collections::VecDeque, path::Path};
 
 pub const FRAME_SAMPLES: usize = 1920;
@@ -16,7 +16,7 @@ pub struct Codec {
     trunk: Trunk,
 }
 impl Codec {
-    pub fn load(path: &Path) -> Result<Self> {
+    pub fn load(path: &Path, device: &Device, dtype: DType) -> Result<Self> {
         let config: serde_json::Value =
             serde_json::from_slice(&std::fs::read(path.join("config.json"))?)?;
         for (key, value) in [
@@ -29,6 +29,8 @@ impl Codec {
             ("stft_frame_stack", 6),
             ("decoder_window", 30),
             ("sampling_rate", 24000),
+            ("sample_rate", 24000),
+            ("frame_samples", 1920),
         ] {
             if config[key].as_i64() != Some(value) {
                 return Err(Error::Checkpoint(format!("unsupported codec {key}")));
@@ -37,10 +39,9 @@ impl Codec {
         if config["fsq_levels"] != serde_json::json!([8, 7, 6, 6]) {
             return Err(Error::Checkpoint("FSQ levels".into()));
         }
-        let trunk = Trunk {
-            prefix: "decoder.lfm".into(),
-            depth_norm: false,
-            config: Config {
+        let trunk = Trunk::new(
+            "decoder.lfm",
+            Config {
                 hidden_size: 512,
                 intermediate_size: 2304,
                 num_hidden_layers: 8,
@@ -59,18 +60,33 @@ impl Codec {
                         .into()
                     })
                     .collect(),
-                sliding_window: 30,
+                sliding_window: Some(30),
                 use_sandwich_norm: true,
-                rope_parameters: serde_json::json!({"sliding_attention":{"rope_theta":1e6}}),
+                rope_parameters: serde_json::json!({"sliding_attention":{"rope_theta":1e6,"rope_type":"default"}}),
             },
-        };
-        let mut w = Weights::load(&path.join("model.safetensors"), true)?;
-        trunk.admit(&mut w, false)?;
-        w.linear("quantizer.project_out", 48, 256, false, true)?;
-        w.linear("from_quantizer", 256, 512, false, true)?;
-        w.linear("decoder.lin", 512, 1282, false, true)?;
-        w.require("decoder.istft.window", &[1280], Dtype::Float32)?;
-        w.finish()?;
+            None,
+        )?;
+        let mut a = Admission::open(&path.join("model.safetensors"))?;
+        trunk.admit(&mut a)?;
+        a.linear("quantizer.project_out", 48, 256, true)?;
+        a.linear("from_quantizer", 256, 512, true)?;
+        a.linear("decoder.lin", 512, 1282, true)?;
+        a.require_dtype("decoder.istft.window", &[1280], DType::F32)?;
+        let mut w = a.finish(
+            &|n| {
+                [
+                    "encoder.lfm.",
+                    "frontend.",
+                    "to_quantizer.",
+                    "quantizer.project_in.",
+                ]
+                .iter()
+                .any(|p| n.starts_with(p))
+            },
+            device,
+            dtype,
+        )?;
+        trunk.prepare(&mut w)?;
         Ok(Self { w, trunk })
     }
     pub fn decode(&self, frames: &[[i32; 12]], check: &dyn Fn() -> Result<()>) -> Result<Vec<f32>> {
@@ -80,31 +96,22 @@ impl Codec {
         if frames.iter().flatten().any(|&i| !(0..2016).contains(&i)) {
             return Err(Error::InvalidInput("codec ID outside [0,2016)".into()));
         }
+        let (_, _, spectrum) = self.states(frames, check)?;
         check()?;
-        let latent = fsq(frames);
-        let x =
-            Array::from_slice(&latent, &[1, frames.len() as i32, 48]).as_dtype(Dtype::Bfloat16)?;
-        let x = self.w.apply(
-            "from_quantizer",
-            &self.w.apply("quantizer.project_out", &x)?,
-        )?;
-        // Repeating via a gather preserves input dtype; no f32 promotion.
-        let repeats: Vec<i32> = (0..frames.len() as i32).flat_map(|i| [i; 6]).collect();
-        let x = x.take_axis(Array::from_slice(&repeats, &[repeats.len() as i32]), 1)?;
-        let h = self.trunk.forward(&self.w, x, None, true, check)?;
-        check()?;
-        let spectrum = self.w.apply("decoder.lin", &h)?.as_dtype(Dtype::Float32)?;
-        let mag = slice(&spectrum, 2, 0, 641)?.exp()?;
-        let angle = slice(&spectrum, 2, 641, 1282)?;
-        let real = mag.multiply(angle.cos()?)?.as_dtype(Dtype::Complex64)?;
-        let imag = mag
-            .multiply(angle.sin()?)?
-            .as_dtype(Dtype::Complex64)?
-            .multiply(Array::from_complex(complex64::new(0., 1.)))?;
-        let audio = istft(&real.add(imag)?, self.w.get("decoder.istft.window")?)?.reshape(&[-1])?;
-        check()?;
-        audio.eval()?;
-        let audio = audio.try_as_slice::<f32>()?.to_vec();
+        let spectrum = spectrum
+            .to_dtype(DType::F32)?
+            .flatten_all()?
+            .to_vec1::<f32>()?;
+        let window = self.w.get("decoder.istft.window")?.to_vec1::<f32>()?;
+        let mut spec = Vec::with_capacity(frames.len() * 6 * 641);
+        for row in spectrum.as_chunks::<1282>().0 {
+            for k in 0..641 {
+                let mag = row[k].exp();
+                let angle = row[k + 641];
+                spec.push(Complex32::new(mag * angle.cos(), mag * angle.sin()));
+            }
+        }
+        let audio = istft(&spec, &window)?;
         if audio.len() != frames.len() * FRAME_SAMPLES {
             return Err(Error::Checkpoint("codec length mismatch".into()));
         }
@@ -113,6 +120,26 @@ impl Codec {
         }
         check()?;
         Ok(audio)
+    }
+    pub fn states(
+        &self,
+        frames: &[[i32; 12]],
+        check: &dyn Fn() -> Result<()>,
+    ) -> Result<(Tensor, Tensor, Tensor)> {
+        check()?;
+        let x = Tensor::from_vec(fsq(frames), (1, frames.len(), 48), &self.w.device)?
+            .to_dtype(self.w.dtype)?;
+        let emb = self.w.linear(
+            "from_quantizer",
+            &self.w.linear("quantizer.project_out", &x)?,
+        )?;
+        let repeats: Vec<u32> = (0..frames.len() as u32).flat_map(|i| [i; 6]).collect();
+        let ids = Tensor::from_vec(repeats, frames.len() * 6, &self.w.device)?;
+        let x = emb.index_select(&ids, 1)?;
+        let h = self.trunk.forward(&self.w, x, None, true, check)?;
+        check()?;
+        let spectrum = self.w.linear("decoder.lin", &h)?;
+        Ok((emb, h, spectrum))
     }
 }
 pub fn fsq(frames: &[[i32; 12]]) -> Vec<f32> {
@@ -130,37 +157,32 @@ pub fn fsq(frames: &[[i32; 12]]) -> Vec<f32> {
         })
         .collect()
 }
-pub fn istft(spec: &Array, window: &Array) -> Result<Array> {
-    let frames = mlx_rs::fft::irfft(spec, 1280, -1)?.multiply(window)?;
-    let audio = overlap_add(&frames)?;
-    let envelope = overlap_add(&ops::broadcast_to(
-        window.multiply(window)?,
-        &[1, spec.shape()[1], 1280],
-    )?)?;
-    Ok(slice(&audio, 1, 480, audio.shape()[1] - 480)?.divide(slice(
-        &envelope,
-        1,
-        480,
-        envelope.shape()[1] - 480,
-    )?)?)
-}
-fn overlap_add(frames: &Array) -> Result<Array> {
-    let n = frames.shape()[1];
-    let blocks = frames.reshape(&[1, n, 4, 320])?;
-    let mut out: Option<Array> = None;
-    for j in 0..4 {
-        let b = slice(&blocks, 2, j, j + 1)?.reshape(&[1, n, 320])?;
-        let before = Array::zeros::<f32>(&[1, j, 320])?;
-        let after = Array::zeros::<f32>(&[1, 3 - j, 320])?;
-        let term = ops::concatenate(&[before, b, after], 1)?;
-        out = Some(match out {
-            Some(o) => o.add(term)?,
-            None => term,
-        });
+/// FP32 inverse real FFT and normalized overlap-add on the CPU.
+/// Input is frame-major with 641 one-sided bins per frame; trims 480 samples
+/// from each end, exactly matching LiquidCodec's non-centered ISTFT.
+pub fn istft(spec: &[Complex32], window: &[f32]) -> Result<Vec<f32>> {
+    if window.len() != 1280 || spec.is_empty() || !spec.len().is_multiple_of(641) {
+        return Err(Error::InvalidInput("ISTFT shape".into()));
     }
-    Ok(out.expect("four overlap blocks").reshape(&[1, -1])?)
+    let n = spec.len() / 641;
+    let mut audio = vec![0f32; (n - 1) * 320 + 1280];
+    let mut env = vec![0f32; audio.len()];
+    let fft = FftPlanner::<f32>::new().plan_fft_inverse(1280);
+    let mut buffer = vec![Complex32::default(); 1280];
+    for (t, bins) in spec.as_chunks::<641>().0.iter().enumerate() {
+        buffer[..641].copy_from_slice(bins);
+        for k in 641..1280 {
+            buffer[k] = bins[1280 - k].conj();
+        }
+        fft.process(&mut buffer);
+        for k in 0..1280 {
+            audio[t * 320 + k] += buffer[k].re / 1280.0 * window[k];
+            env[t * 320 + k] += window[k] * window[k];
+        }
+    }
+    let end = audio.len() - 480;
+    Ok((480..end).map(|i| audio[i] / env[i]).collect())
 }
-
 /// Bounded frame ring with absolute offsets (never retains a whole waveform).
 #[derive(Default)]
 pub struct Ring {

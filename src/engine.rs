@@ -2,7 +2,8 @@ use crate::{
     error::{Error, Result},
     input::{Request, segments},
     model::{Model, Utterance},
-    ops,
+    ops::{self, Backend},
+    sampling::Sampler,
 };
 use crossbeam_channel::{Receiver, SendTimeoutError, Sender, TrySendError, bounded};
 use std::{
@@ -19,12 +20,13 @@ static IN_USE: AtomicBool = AtomicBool::new(false);
 pub const SAMPLE_RATE: u32 = 24_000;
 const QUEUE_POLL: Duration = Duration::from_millis(5);
 /// Model installation revision used by default local cache resolution.
-pub const REVISION: &str = "000ea4f93adbfdabd4b24295b5e838f6a1f0ffa8";
+pub const REVISION: &str = "2d6c1f99c129b3ef07a8d168bc0ff08e2bdb93f1";
 /// Loading options. No network operations exist in this API.
 #[derive(Debug, Clone)]
 pub struct Options {
     pub model_dir: PathBuf,
     pub chunk_capacity: usize,
+    pub backend: Backend,
 }
 impl Default for Options {
     fn default() -> Self {
@@ -41,9 +43,10 @@ impl Default for Options {
             });
         Self {
             model_dir: cache
-                .join("models--LiquidAI--LFM3-Audio-2B-MLX-8bit/snapshots")
+                .join("models--LiquidAI--LFM3-Audio-2B/snapshots")
                 .join(REVISION),
             chunk_capacity: 4,
+            backend: Backend::Auto,
         }
     }
 }
@@ -66,8 +69,8 @@ pub struct Statistics {
     pub rtf: f64,
     pub slots: usize,
     pub segments: usize,
-    pub mlx_active_bytes: usize,
-    pub mlx_peak_bytes: usize,
+    /// Compute backend. GPU allocation telemetry is not exposed by Candle.
+    pub backend: String,
     pub chunks: usize,
     pub max_queued_chunks: usize,
 }
@@ -127,7 +130,7 @@ impl Synthesizer {
         let flag = stop.clone();
         let capacity = options.chunk_capacity;
         let worker = thread::Builder::new()
-            .name("lfm-mlx".into())
+            .name("lfm-candle".into())
             .spawn(move || {
                 struct Release;
                 impl Drop for Release {
@@ -137,14 +140,14 @@ impl Synthesizer {
                 }
                 let _release = Release;
                 let load_start = Instant::now();
-                let model = match Model::load(&options.model_dir) {
+                let model = match Model::load(&options.model_dir, options.backend) {
                     Ok(m) => m,
                     Err(e) => {
                         let _ = ready_tx.send(Err(e));
                         return Ok(());
                     }
                 };
-                ops::synchronize()?;
+                model.device().synchronize()?;
                 let load_s = load_start.elapsed().as_secs_f64();
                 let _ = ready_tx.send(Ok(load_s));
                 while !flag.load(Ordering::Acquire) {
@@ -160,12 +163,8 @@ impl Synthesizer {
                 while let Ok(job) = rx.try_recv() {
                     let _ = job.done.send(Err(Error::Cancelled));
                 }
-                ops::synchronize()?;
+                model.device().synchronize()?;
                 drop(model);
-                mlx_rs::memory::clear_cache()?;
-                ops::synchronize()?;
-                // Do not clear process-global streams: other consumers of MLX may
-                // own them. Owned array handles are dropped on this worker.
                 Ok(())
             })
             .map_err(|e| {
@@ -302,17 +301,13 @@ impl Drop for SpeechStream {
 fn run(model: &Model, job: &Job, stop: &AtomicBool, load_s: f64) -> Result<Statistics> {
     let check = || job.cancel.check(stop);
     check()?;
-    mlx_rs::memory::reset_peak_memory()?;
     let start = Instant::now();
     let mut samples = 0u64;
     let mut stats = Statistics {
         load_s,
         ..Default::default()
     };
-    let mut rng = match job.request.seed {
-        Some(seed) => mlx_rs::random::RandomState::with_seed(seed)?,
-        None => mlx_rs::random::RandomState::new()?,
-    };
+    let mut rng = Sampler::new(job.request.seed);
     for text in segments(&job.request.text) {
         check()?;
         let mut emit = |piece: Vec<f32>| -> Result<()> {
@@ -355,7 +350,6 @@ fn run(model: &Model, job: &Job, stop: &AtomicBool, load_s: f64) -> Result<Stati
     stats.compute_s = stats.total_s - stats.backpressure_s;
     stats.audio_s = samples as f64 / f64::from(SAMPLE_RATE);
     stats.rtf = stats.compute_s / stats.audio_s;
-    stats.mlx_active_bytes = mlx_rs::memory::active_memory()?;
-    stats.mlx_peak_bytes = mlx_rs::memory::peak_memory()?;
+    stats.backend = ops::device_name(model.device()).into();
     Ok(stats)
 }

@@ -10,7 +10,7 @@ pub enum Error {
     /// One active and one pending request already exist.
     #[error("synthesizer busy")]
     Busy,
-    /// A resident synthesizer already owns the MLX worker in this process.
+    /// A resident synthesizer already owns the inference worker in this process.
     #[error("a synthesizer is already loaded in this process")]
     AlreadyLoaded,
     #[error("synthesizer closed")]
@@ -25,18 +25,11 @@ pub enum Error {
     Nonfinite,
     #[error("worker panicked")]
     WorkerPanic,
-    #[error("native FFI {0} failed")]
-    Ffi(&'static str),
+    /// The requested compute device is not available or not compiled in.
+    #[error("device unavailable: {0}")]
+    Device(String),
     #[error(transparent)]
-    Mlx(#[from] mlx_rs::error::Exception),
-    #[error(transparent)]
-    Quantization(#[from] mlx_rs::ops::QuantizationError),
-    #[error(transparent)]
-    MlxIo(#[from] mlx_rs::error::IoError),
-    #[error(transparent)]
-    Conversion(#[from] mlx_rs::error::ConversionError),
-    #[error(transparent)]
-    Slice(#[from] mlx_rs::error::AsSliceError),
+    Candle(#[from] candle_core::Error),
     #[error(transparent)]
     Io(#[from] std::io::Error),
     #[error(transparent)]

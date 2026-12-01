@@ -1,13 +1,16 @@
 [package]
 name = "lfm-voice"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "Apache-2.0"
-description = "Offline resident native MLX LFM3 speech synthesis"
+description = "Offline resident native LFM3 speech synthesis on Candle (Metal, CUDA, CPU)"
 
 [dependencies]
-mlx-rs = { git = "https://github.com/oxiglade/mlx-rs", rev = "f64029a0cfb778fd9fba5309e31b08c7450ddde7" }
-mlx-sys = { git = "https://github.com/oxiglade/mlx-rs", rev = "f64029a0cfb778fd9fba5309e31b08c7450ddde7" }
+candle-core = "0.11.1"
+candle-nn = "0.11.1"
+rand = "0.8"
+rand_chacha = "0.3"
+rustfft = "6.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokenizers = { version = "0.22", default-features = false, features = ["onig"] }
@@ -20,6 +23,8 @@ rodio = { version = "0.21", default-features = false, features = ["playback"], o
 
 [features]
 default = []
+metal = ["candle-core/metal", "candle-nn/metal"]
+cuda = ["candle-core/cuda", "candle-nn/cuda"]
 playback = ["dep:rodio"]
 validation = []
 
